@@ -5,7 +5,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#2e008b">
-<title>SEPM HR Assistant</title>
+
+<title>Sumitomo Electric Interconnect Products (M) Sdn. Bhd.</title>
+
+<!-- Markdown renderer and HTML sanitizer -->
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
 
 <style>
 :root {
@@ -16,10 +21,9 @@
   --text: #242137;
   --muted: #77748a;
   --border: #e9e6f1;
-  --bg: #f7f6fb;
-  --white: #ffffff;
-  --radius: 16px;
-  --shadow: 0 8px 30px rgba(46,0,139,.07);
+  --bg: #f8f7fc;
+  --white: #fff;
+  --shadow: 0 10px 35px rgba(46,0,139,.10);
 }
 
 * {
@@ -35,29 +39,35 @@ html {
 
 body {
   font-family: "Segoe UI", system-ui, sans-serif;
-  background: var(--bg);
+  background: var(--white);
   color: var(--text);
-  line-height: 1.6;
+  line-height: 1.65;
 }
 
-/* NAVIGATION */
+button, input {
+  font: inherit;
+}
+
+.wrap {
+  width: min(1160px, calc(100% - 40px));
+  margin: auto;
+}
+
+/* =========================
+   NAVIGATION
+========================= */
 
 header {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(255,255,255,.95);
+  background: rgba(255,255,255,.96);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
 }
 
-.wrap {
-  width: min(1120px, calc(100% - 40px));
-  margin: auto;
-}
-
 .nav {
-  height: 72px;
+  height: 76px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -67,22 +77,28 @@ header {
   display: flex;
   align-items: center;
   gap: 12px;
-  font-weight: 700;
   color: var(--primary);
-  font-size: 1.08rem;
+  font-weight: 750;
+  font-size: 1rem;
 }
 
 .logo {
-  width: 40px;
-  height: 40px;
+  width: 42px;
+  height: 42px;
   border-radius: 12px;
+  background: linear-gradient(135deg,#5631b9,#2e008b);
+  color: white;
   display: grid;
   place-items: center;
-  background: linear-gradient(135deg,#4b20b7,#2e008b);
-  color: white;
   font-size: 1.3rem;
   font-weight: 800;
-  box-shadow: 0 4px 12px rgba(46,0,139,.2);
+}
+
+.brand small {
+  display: block;
+  font-size: .68rem;
+  color: var(--muted);
+  font-weight: 500;
 }
 
 nav {
@@ -94,8 +110,8 @@ nav {
 nav a {
   text-decoration: none;
   color: var(--muted);
-  font-size: .94rem;
-  font-weight: 500;
+  font-size: .91rem;
+  font-weight: 550;
   transition: .2s;
 }
 
@@ -103,18 +119,16 @@ nav a:hover {
   color: var(--primary);
 }
 
-.nav-btn {
+.nav-contact {
   background: var(--primary);
   color: white !important;
-  padding: 9px 18px;
-  border-radius: 9px;
+  padding: 10px 19px;
+  border-radius: 8px;
 }
 
-.nav-btn:hover {
-  background: var(--primary-dark);
-}
-
-/* HERO */
+/* =========================
+   HERO
+========================= */
 
 .hero {
   position: relative;
@@ -122,70 +136,73 @@ nav a:hover {
   color: white;
   background:
     radial-gradient(circle at 85% 15%,
-      rgba(143,111,255,.4), transparent 35%),
-    linear-gradient(120deg,#2e008b,#210063);
-  padding: 90px 0 100px;
+      rgba(139,108,255,.35),transparent 35%),
+    linear-gradient(125deg,#2e008b,#210063);
+  padding: 110px 0 115px;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  width: 480px;
+  height: 480px;
+  right: -100px;
+  bottom: -330px;
+  border: 1px solid rgba(255,255,255,.13);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 50px rgba(255,255,255,.025),
+    0 0 0 100px rgba(255,255,255,.025);
 }
 
 .hero-content {
   position: relative;
-  z-index: 1;
-  max-width: 720px;
+  z-index: 2;
+  max-width: 740px;
 }
 
-.hero-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 7px 13px;
+.eyebrow {
+  display: inline-block;
+  padding: 7px 14px;
   border: 1px solid rgba(255,255,255,.25);
-  background: rgba(255,255,255,.1);
   border-radius: 30px;
-  font-size: .82rem;
-  margin-bottom: 24px;
-  color: #eee8ff;
-}
-
-.hero-label span {
-  width: 8px;
-  height: 8px;
-  background: #69e4a5;
-  border-radius: 50%;
+  background: rgba(255,255,255,.1);
+  font-size: .83rem;
+  color: #e6dcff;
+  margin-bottom: 25px;
 }
 
 .hero h1 {
-  font-size: clamp(2.2rem,5vw,3.5rem);
+  font-size: clamp(2.5rem,5vw,4rem);
   line-height: 1.15;
-  letter-spacing: -1.5px;
-  max-width: 700px;
+  letter-spacing: -1.6px;
+  max-width: 750px;
 }
 
 .hero p {
-  color: #e3dcf8;
+  color: #e0d9f5;
   font-size: 1.08rem;
-  margin-top: 20px;
-  max-width: 590px;
+  max-width: 620px;
+  margin-top: 22px;
 }
 
 .hero-actions {
   display: flex;
-  align-items: center;
-  gap: 18px;
+  gap: 15px;
   flex-wrap: wrap;
-  margin-top: 32px;
+  margin-top: 34px;
 }
 
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  padding: 13px 24px;
-  border-radius: 10px;
+  padding: 13px 23px;
   background: white;
   color: var(--primary);
-  font-weight: 700;
   text-decoration: none;
+  font-weight: 700;
+  border-radius: 9px;
   transition: .2s;
 }
 
@@ -194,192 +211,417 @@ nav a:hover {
   box-shadow: 0 8px 20px rgba(0,0,0,.15);
 }
 
-.hero-hint {
-  color: #d5c8f4;
-  font-size: .88rem;
+.btn-outline {
+  color: white;
+  border: 1px solid rgba(255,255,255,.4);
+  background: transparent;
 }
 
-/* SECTIONS */
+/* =========================
+   COMMON SECTIONS
+========================= */
 
 section {
-  padding: 72px 0;
+  padding: 85px 0;
 }
 
-.section-heading {
-  margin-bottom: 32px;
+.section-label {
+  color: var(--accent);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.4px;
+  font-size: .76rem;
+  margin-bottom: 10px;
 }
 
-.section-heading h2 {
-  color: var(--text);
-  font-size: 1.85rem;
+.section-title {
+  font-size: 2rem;
+  line-height: 1.3;
   letter-spacing: -.5px;
+  color: var(--text);
 }
 
-.section-heading p {
+.section-description {
+  max-width: 680px;
   color: var(--muted);
-  margin-top: 7px;
+  margin-top: 13px;
 }
 
-/* TOPIC CARDS */
+/* =========================
+   ABOUT US
+========================= */
 
-.topic-grid {
+.about {
+  background: white;
+}
+
+.about-grid {
   display: grid;
-  grid-template-columns: repeat(4,1fr);
-  gap: 18px;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 65px;
 }
 
-.topic-card {
-  text-align: left;
-  width: 100%;
+.about-visual {
+  min-height: 340px;
+  border-radius: 20px;
+  background:
+    linear-gradient(135deg,rgba(46,0,139,.88),rgba(33,0,99,.93)),
+    url("https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1000&q=85")
+    center/cover;
+  display: flex;
+  align-items: flex-end;
+  padding: 35px;
+  color: white;
+}
+
+.about-visual div {
+  max-width: 350px;
+}
+
+.about-visual h3 {
+  font-size: 1.7rem;
+  line-height: 1.3;
+}
+
+.about-visual p {
+  color: #e5dcfa;
+  margin-top: 10px;
+  font-size: .9rem;
+}
+
+.about-text p {
+  color: var(--muted);
+  margin-top: 18px;
+}
+
+.about-stats {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 15px;
+  margin-top: 30px;
+}
+
+.stat {
+  background: var(--bg);
+  padding: 18px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+.stat strong {
+  display: block;
+  color: var(--primary);
+  font-size: 1.2rem;
+}
+
+.stat span {
+  font-size: .83rem;
+  color: var(--muted);
+}
+
+/* =========================
+   BUSINESS
+========================= */
+
+.business {
+  background: var(--bg);
+}
+
+.business-heading {
+  text-align: center;
+  margin-bottom: 42px;
+}
+
+.business-heading .section-description {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.business-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 22px;
+}
+
+.business-card {
   background: white;
   border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 24px;
-  cursor: pointer;
+  border-radius: 15px;
+  padding: 30px;
   transition: .25s;
-  font: inherit;
 }
 
-.topic-card:hover {
-  border-color: #c5b6ef;
-  transform: translateY(-4px);
+.business-card:hover {
+  transform: translateY(-5px);
   box-shadow: var(--shadow);
+  border-color: #c8b8ee;
 }
 
-.topic-icon {
-  width: 46px;
-  height: 46px;
-  border-radius: 13px;
+.business-icon {
+  width: 52px;
+  height: 52px;
   display: grid;
   place-items: center;
-  font-size: 1.35rem;
+  border-radius: 14px;
   background: var(--primary-light);
-  margin-bottom: 18px;
+  font-size: 1.5rem;
+  margin-bottom: 20px;
 }
 
-.topic-card h3 {
-  font-size: 1.02rem;
-  color: var(--text);
-  margin-bottom: 7px;
+.business-card h3 {
+  color: var(--primary);
+  font-size: 1.1rem;
+  margin-bottom: 10px;
 }
 
-.topic-card p {
-  font-size: .88rem;
+.business-card p {
+  color: var(--muted);
+  font-size: .91rem;
+}
+
+/* =========================
+   VALUES
+========================= */
+
+.values {
+  background: white;
+}
+
+.values-heading {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 20px;
+}
+
+.value {
+  text-align: center;
+  padding: 24px 15px;
+}
+
+.value-icon {
+  font-size: 2rem;
+  margin-bottom: 14px;
+}
+
+.value h3 {
+  color: var(--primary);
+  font-size: 1rem;
+  margin-bottom: 8px;
+}
+
+.value p {
+  font-size: .86rem;
   color: var(--muted);
 }
 
-.topic-link {
-  display: inline-block;
-  color: var(--primary);
-  font-size: .85rem;
-  font-weight: 600;
-  margin-top: 17px;
+/* =========================
+   CONTACT CTA
+========================= */
+
+.contact {
+  background: linear-gradient(120deg,#2e008b,#210063);
+  color: white;
+  text-align: center;
 }
 
-/* CHAT SECTION */
-
-.chat-section {
-  padding-top: 10px;
+.contact h2 {
+  font-size: 2rem;
 }
 
-.chat-layout {
-  max-width: 850px;
-  margin: auto;
+.contact p {
+  max-width: 600px;
+  margin: 15px auto 25px;
+  color: #ded5f5;
 }
 
-.chat {
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+  background: #19004d;
+  color: #cfc5e8;
+  padding: 35px 0;
+  font-size: .84rem;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+footer strong {
+  color: white;
+}
+
+/* ==================================================
+   FLOATING CHAT BUTTON
+================================================== */
+
+.chat-launcher {
+  position: fixed;
+  right: 28px;
+  bottom: 25px;
+  z-index: 1000;
+  width: 62px;
+  height: 62px;
+  border: none;
+  border-radius: 50%;
+  background: linear-gradient(135deg,#5631b9,#2e008b);
+  color: white;
+  cursor: pointer;
+  box-shadow: 0 6px 25px rgba(46,0,139,.35);
+  display: grid;
+  place-items: center;
+  transition: .25s;
+}
+
+.chat-launcher:hover {
+  transform: scale(1.07);
+}
+
+.chat-launcher svg {
+  width: 27px;
+  height: 27px;
+}
+
+.launcher-badge {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  width: 17px;
+  height: 17px;
+  background: #37bd79;
+  border: 3px solid white;
+  border-radius: 50%;
+}
+
+/* ==================================================
+   CHAT WINDOW
+================================================== */
+
+.chat-window {
+  position: fixed;
+  right: 28px;
+  bottom: 100px;
+  z-index: 999;
+  width: 390px;
+  height: min(600px, calc(100dvh - 125px));
+  max-height: 600px;
   background: white;
   border: 1px solid var(--border);
   border-radius: 18px;
+  box-shadow: 0 12px 50px rgba(30,0,80,.2);
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
-  box-shadow: var(--shadow);
+
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(15px) scale(.97);
+  transform-origin: bottom right;
+  transition: .22s ease;
+}
+
+.chat-window.open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
 }
 
 /* CHAT HEADER */
 
 .chat-head {
-  background: white;
-  border-bottom: 1px solid var(--border);
-  padding: 17px 22px;
   display: flex;
   align-items: center;
-  gap: 13px;
+  gap: 12px;
+  padding: 16px;
+  color: white;
+  background: linear-gradient(120deg,#3b0ba0,#210063);
+  flex-shrink: 0;
 }
 
-.bot-avatar {
-  width: 43px;
-  height: 43px;
-  border-radius: 13px;
-  background: var(--primary);
-  color: white;
+.chat-avatar {
+  width: 42px;
+  height: 42px;
   display: grid;
   place-items: center;
-  font-size: 1.25rem;
-  font-weight: 700;
+  border-radius: 12px;
+  background: rgba(255,255,255,.18);
+  font-weight: 800;
+  font-size: 1.2rem;
 }
 
 .chat-title {
   flex: 1;
+  min-width: 0;
 }
 
 .chat-title strong {
   display: block;
-  font-size: .97rem;
+  font-size: .95rem;
 }
 
 .chat-title small {
-  color: var(--muted);
-  font-size: .8rem;
+  color: #ddd1f7;
+  font-size: .75rem;
 }
 
-.status {
+.chat-actions {
   display: flex;
-  align-items: center;
-  gap: 7px;
-  font-size: .78rem;
-  color: #278653;
-  font-weight: 600;
+  gap: 5px;
 }
 
-.status-dot {
-  width: 8px;
-  height: 8px;
-  background: #37bd79;
-  border-radius: 50%;
+.chat-actions button {
+  width: 33px;
+  height: 33px;
+  border: none;
+  border-radius: 7px;
+  background: rgba(255,255,255,.13);
+  color: white;
+  cursor: pointer;
+  font-size: 1.15rem;
 }
 
-/* MESSAGES */
+.chat-actions button:hover {
+  background: rgba(255,255,255,.25);
+}
+
+/* CHAT MESSAGES */
 
 #messages {
-  height: 420px;
+  flex: 1;
+  min-height: 0;
   overflow-y: auto;
-  padding: 24px;
+  padding: 17px 14px;
   display: flex;
   flex-direction: column;
-  gap: 17px;
+  gap: 13px;
   background: #faf9fd;
   scroll-behavior: smooth;
 }
 
 .msg {
-  max-width: 82%;
-  padding: 13px 17px;
-  border-radius: 14px;
-  font-size: .94rem;
-  white-space: pre-wrap;
+  max-width: 91%;
+  padding: 12px 14px;
+  border-radius: 13px;
+  font-size: .87rem;
   overflow-wrap: anywhere;
-  animation: appear .25s ease;
+  line-height: 1.65;
+  animation: messageIn .2s ease;
 }
 
-@keyframes appear {
-  from {
-    opacity: 0;
-    transform: translateY(7px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+@keyframes messageIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .bot {
@@ -387,6 +629,7 @@ section {
   background: white;
   border: 1px solid var(--border);
   border-bottom-left-radius: 4px;
+  color: var(--text);
 }
 
 .user {
@@ -394,7 +637,133 @@ section {
   background: var(--primary);
   color: white;
   border-bottom-right-radius: 4px;
+  white-space: pre-wrap;
 }
+
+/* ==================================================
+   MARKDOWN STYLING
+================================================== */
+
+.markdown-body > *:first-child {
+  margin-top: 0 !important;
+}
+
+.markdown-body > *:last-child {
+  margin-bottom: 0 !important;
+}
+
+.markdown-body h1 {
+  font-size: 1.35rem;
+  line-height: 1.35;
+  margin: 14px 0 9px;
+  color: var(--primary);
+}
+
+.markdown-body h2 {
+  font-size: 1.17rem;
+  line-height: 1.4;
+  margin: 13px 0 8px;
+  color: var(--primary);
+}
+
+.markdown-body h3 {
+  font-size: 1.02rem;
+  margin: 12px 0 7px;
+  color: var(--primary);
+}
+
+.markdown-body p {
+  margin: 7px 0;
+}
+
+.markdown-body strong {
+  font-weight: 750;
+  color: #25114f;
+}
+
+.markdown-body ul,
+.markdown-body ol {
+  padding-left: 23px;
+  margin: 9px 0;
+}
+
+.markdown-body li {
+  padding-left: 3px;
+  margin: 4px 0;
+}
+
+.markdown-body a {
+  color: #5933c1;
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}
+
+.markdown-body blockquote {
+  margin: 12px 0;
+  padding: 9px 13px;
+  border-left: 3px solid var(--accent);
+  background: var(--primary-light);
+  color: #51456d;
+}
+
+.markdown-body code {
+  background: #f0edf6;
+  color: #7137a8;
+  border-radius: 4px;
+  padding: 2px 5px;
+  font-size: .83em;
+}
+
+.markdown-body pre {
+  background: #241b36;
+  color: #f2eaff;
+  border-radius: 9px;
+  padding: 13px;
+  overflow-x: auto;
+  margin: 10px 0;
+}
+
+.markdown-body pre code {
+  background: none;
+  color: inherit;
+  padding: 0;
+}
+
+.markdown-body table {
+  display: block;
+  width: 100%;
+  border-collapse: collapse;
+  overflow-x: auto;
+  margin: 12px 0;
+  font-size: .82rem;
+}
+
+.markdown-body th,
+.markdown-body td {
+  border: 1px solid var(--border);
+  padding: 8px 10px;
+  text-align: left;
+  min-width: 75px;
+}
+
+.markdown-body th {
+  background: var(--primary-light);
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.markdown-body hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 13px 0;
+}
+
+.markdown-body img {
+  max-width: 100%;
+  border-radius: 8px;
+}
+
+/* TYPING */
 
 .typing {
   display: flex;
@@ -406,77 +775,73 @@ section {
 .typing span {
   width: 7px;
   height: 7px;
-  background: #9c91b8;
   border-radius: 50%;
-  animation: bounce 1s infinite alternate;
+  background: #9384b7;
+  animation: typing 1s infinite alternate;
 }
 
-.typing span:nth-child(2) {
-  animation-delay: .2s;
-}
+.typing span:nth-child(2) { animation-delay: .2s; }
+.typing span:nth-child(3) { animation-delay: .4s; }
 
-.typing span:nth-child(3) {
-  animation-delay: .4s;
-}
-
-@keyframes bounce {
-  to { transform: translateY(-5px); opacity: .5; }
+@keyframes typing {
+  to { transform: translateY(-5px); opacity: .4; }
 }
 
 /* SUGGESTIONS */
 
-.suggestion-area {
-  padding: 17px 20px 8px;
+.suggestions {
   background: white;
+  padding: 10px 13px 3px;
+  flex-shrink: 0;
 }
 
 .suggestion-label {
-  font-size: .77rem;
+  font-size: .72rem;
   color: var(--muted);
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 .chips {
   display: flex;
-  flex-wrap: wrap;
-  gap: 9px;
+  gap: 7px;
+  overflow-x: auto;
+  padding-bottom: 9px;
 }
 
 .chip {
-  border: 1px solid var(--border);
-  color: var(--primary);
+  flex-shrink: 0;
+  padding: 6px 11px;
+  border: 1px solid #ded6f0;
+  border-radius: 20px;
   background: white;
-  border-radius: 30px;
-  padding: 8px 14px;
-  font-size: .82rem;
+  color: var(--primary);
+  font-size: .75rem;
   cursor: pointer;
-  transition: .2s;
 }
 
 .chip:hover {
   background: var(--primary-light);
-  border-color: #c8b9ef;
 }
 
-/* INPUT */
+/* CHAT INPUT */
 
 .chat-form {
   display: flex;
-  gap: 10px;
-  padding: 14px 20px 20px;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 13px 14px;
   background: white;
+  flex-shrink: 0;
 }
 
 .chat-form input {
-  min-width: 0;
   flex: 1;
-  padding: 14px 16px;
+  min-width: 0;
   border: 1px solid var(--border);
-  border-radius: 11px;
+  border-radius: 10px;
+  padding: 12px;
   outline: none;
-  font: inherit;
-  font-size: .94rem;
-  transition: .2s;
+  font-size: .86rem;
 }
 
 .chat-form input:focus {
@@ -485,18 +850,15 @@ section {
 }
 
 .chat-form button {
-  width: 52px;
-  border: none;
-  border-radius: 11px;
-  background: var(--primary);
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 10px;
   color: white;
-  font-size: 1.3rem;
+  background: var(--primary);
   cursor: pointer;
-  transition: .2s;
-}
-
-.chat-form button:hover {
-  background: var(--primary-dark);
+  font-size: 1.2rem;
 }
 
 .chat-form button:disabled {
@@ -504,35 +866,15 @@ section {
   cursor: wait;
 }
 
-.chat-note {
-  padding: 0 20px 18px;
+.chat-disclaimer {
+  text-align: center;
   background: white;
   color: var(--muted);
-  font-size: .76rem;
+  font-size: .68rem;
+  padding: 0 10px 11px;
 }
 
-/* DISCLAIMER */
-
-.disclaimer {
-  margin-top: 22px;
-  padding: 15px 18px;
-  background: #f0edf8;
-  border-radius: 11px;
-  color: #625b78;
-  font-size: .84rem;
-}
-
-/* FOOTER */
-
-footer {
-  background: var(--primary-dark);
-  color: #d5c9f0;
-  padding: 28px 0;
-  font-size: .84rem;
-  text-align: center;
-}
-
-/* FOCUS */
+/* ACCESSIBILITY */
 
 button:focus-visible,
 a:focus-visible {
@@ -542,8 +884,17 @@ a:focus-visible {
 
 /* RESPONSIVE */
 
-@media(max-width:850px) {
-  .topic-grid {
+@media(max-width:800px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .business-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .values-grid {
     grid-template-columns: repeat(2,1fr);
   }
 }
@@ -554,12 +905,16 @@ a:focus-visible {
   }
 
   .nav {
-    height: 64px;
+    height: 65px;
   }
 
   .brand {
-    font-size: .92rem;
-    gap: 8px;
+    font-size: .82rem;
+    gap: 7px;
+  }
+
+  .brand small {
+    font-size: .59rem;
   }
 
   .logo {
@@ -568,87 +923,61 @@ a:focus-visible {
   }
 
   nav {
-    gap: 13px;
+    gap: 12px;
   }
 
   nav a {
-    font-size: .82rem;
+    font-size: .76rem;
   }
 
-  .nav-btn {
+  .nav-contact {
     padding: 7px 10px;
   }
 
   .hero {
-    padding: 65px 0 72px;
+    padding: 75px 0 85px;
   }
 
   .hero h1 {
-    font-size: 2.25rem;
-  }
-
-  .hero p {
-    font-size: .96rem;
+    font-size: 2.55rem;
   }
 
   section {
-    padding: 55px 0;
+    padding: 60px 0;
   }
 
-  .section-heading h2 {
-    font-size: 1.55rem;
+  .section-title {
+    font-size: 1.7rem;
   }
 
-  .topic-grid {
-    gap: 12px;
+  .about-visual {
+    min-height: 260px;
+    padding: 24px;
   }
 
-  .topic-card {
-    padding: 17px;
+  .business-grid {
+    grid-template-columns: 1fr;
   }
 
-  .topic-card h3 {
-    font-size: .93rem;
+  .chat-launcher {
+    right: 17px;
+    bottom: 17px;
+    width: 58px;
+    height: 58px;
   }
 
-  .topic-card p {
-    font-size: .82rem;
-  }
-
-  #messages {
-    height: 390px;
-    padding: 17px 13px;
-  }
-
-  .msg {
-    max-width: 91%;
-    font-size: .9rem;
-  }
-
-  .chat-head {
-    padding: 13px;
-  }
-
-  .suggestion-area {
-    padding: 14px 13px 8px;
-  }
-
-  .chip {
-    font-size: .77rem;
-    padding: 7px 11px;
-  }
-
-  .chat-form {
-    padding: 12px 13px 15px;
-  }
-
-  .chat-note {
-    padding: 0 13px 15px;
+  .chat-window {
+    right: 10px;
+    bottom: 85px;
+    width: calc(100% - 20px);
+    height: min(650px, calc(100dvh - 105px));
+    max-height: none;
+    border-radius: 16px;
   }
 }
 
 @media(prefers-reduced-motion:reduce) {
-  *, *::before, *::after {
+  *,*::before,*::after {
     animation-duration: .01ms !important;
     transition-duration: .01ms !important;
     scroll-behavior: auto !important;
@@ -659,217 +988,66 @@ a:focus-visible {
 
 <body>
 
-<!-- NAVIGATION -->
+<!-- =========================
+     NAVIGATION
+========================= -->
 
 <header>
   <div class="wrap nav">
 
     <div class="brand">
       <div class="logo">S</div>
-      <span>SEPM HR Assistant</span>
+      <div>
+        Sumitomo Electric
+        <small>Interconnect Products (M) Sdn. Bhd.</small>
+      </div>
     </div>
 
     <nav>
-      <a href="#topics">HR Topics</a>
-      <a href="#chat" class="nav-btn">Ask HR →</a>
+      <a href="#home">Home</a>
+      <a href="#about">About Us</a>
+      <a href="#business">Our Business</a>
+      <a href="#contact" class="nav-contact">Contact</a>
     </nav>
 
   </div>
 </header>
 
-<!-- HERO -->
+<!-- =========================
+     HERO
+========================= -->
 
-<div class="hero">
+<main>
+
+<section class="hero" id="home">
   <div class="wrap">
 
     <div class="hero-content">
 
-      <div class="hero-label">
-        <span></span>
-        Your HR information assistant
+      <div class="eyebrow">
+        SUMITOMO ELECTRIC GROUP
       </div>
 
       <h1>
-        Your HR questions,
-        answered simply.
+        Connecting People,
+        Technology & Tomorrow.
       </h1>
 
       <p>
-        Need help understanding HR policies?
-        Get quick answers about working hours, leave,
-        medical benefits and more.
-        Available in English, Bahasa Malaysia and Chinese.
+        Welcome to Sumitomo Electric Interconnect Products
+        (M) Sdn. Bhd. We are committed to delivering
+        reliable interconnect solutions through quality,
+        innovation and continuous improvement.
       </p>
 
       <div class="hero-actions">
-        <a href="#chat" class="btn">
-          Start a conversation <span>→</span>
+        <a href="#about" class="btn">
+          Discover Our Company →
         </a>
 
-        <span class="hero-hint">
-          Simple. Convenient. Accessible.
-        </span>
-      </div>
-
-    </div>
-  </div>
-</div>
-
-<!-- HR TOPICS -->
-
-<section id="topics">
-  <div class="wrap">
-
-    <div class="section-heading">
-      <h2>Explore HR topics</h2>
-      <p>Select a category to get started.</p>
-    </div>
-
-    <div class="topic-grid">
-
-      <button class="topic-card"
-        data-question="What are the working hours and meal breaks?">
-        <div class="topic-icon">🕒</div>
-        <h3>Working Hours</h3>
-        <p>Work schedules, meal breaks and attendance.</p>
-        <span class="topic-link">Ask about this →</span>
-      </button>
-
-      <button class="topic-card"
-        data-question="Please explain the different types of leave available.">
-        <div class="topic-icon">📅</div>
-        <h3>Leave & Holidays</h3>
-        <p>Annual, medical, hospitalisation, maternity and paternity leave.</p>
-        <span class="topic-link">Ask about this →</span>
-      </button>
-
-      <button class="topic-card"
-        data-question="What medical benefits are available to employees?">
-        <div class="topic-icon">🏥</div>
-        <h3>Medical Benefits</h3>
-        <p>Outpatient treatment and hospitalisation coverage.</p>
-        <span class="topic-link">Ask about this →</span>
-      </button>
-
-      <button class="topic-card"
-        data-question="Who should I contact if I have an HR-related question?">
-        <div class="topic-icon">👥</div>
-        <h3>HR Assistance</h3>
-        <p>Find out who to contact for additional assistance.</p>
-        <span class="topic-link">Ask about this →</span>
-      </button>
-
-    </div>
-  </div>
-</section>
-
-<!-- CHAT -->
-
-<section id="chat" class="chat-section">
-  <div class="wrap">
-
-    <div class="chat-layout">
-
-      <div class="section-heading">
-        <h2>Chat with HR Assistant</h2>
-        <p>Ask a question and let the assistant help you.</p>
-      </div>
-
-      <div class="chat">
-
-        <!-- CHAT HEADER -->
-
-        <div class="chat-head">
-
-          <div class="bot-avatar">S</div>
-
-          <div class="chat-title">
-            <strong>SEPM HR Assistant</strong>
-            <small>AI-powered HR information assistant</small>
-          </div>
-
-          <div class="status">
-            <span class="status-dot"></span>
-            Online
-          </div>
-
-        </div>
-
-        <!-- MESSAGES -->
-
-        <div id="messages" role="log"
-          aria-live="polite" aria-label="Chat conversation">
-
-          <div class="msg bot">
-            Hello! 👋
-
-            Welcome to the SEPM HR Assistant.
-
-            I'm here to help you understand HR policies
-            and find the information you need.
-
-            What would you like to know today?
-          </div>
-
-        </div>
-
-        <!-- SUGGESTIONS -->
-
-        <div class="suggestion-area">
-
-          <div class="suggestion-label">
-            Suggested questions
-          </div>
-
-          <div class="chips">
-
-            <button class="chip" type="button">
-              What are the benefits?
-            </button>
-
-            <button class="chip" type="button">
-              Annual leave entitlement?
-            </button>
-
-            <button class="chip" type="button">
-              What are the working hours?
-            </button>
-
-          </div>
-
-        </div>
-
-        <!-- INPUT -->
-
-        <form class="chat-form" id="form">
-
-          <input
-            id="input"
-            type="text"
-            placeholder="Type your question here..."
-            autocomplete="off"
-            aria-label="Your HR question"
-            required
-          >
-
-          <button id="send" type="submit"
-            aria-label="Send message">
-            ↑
-          </button>
-
-        </form>
-
-        <div class="chat-note">
-          Press Enter to send your message.
-        </div>
-
-      </div>
-
-      <div class="disclaimer">
-        <strong>Important:</strong> This is a learning demo
-        based on a fictional sample Personnel Policy.
-        It is not an official SEPM HR information source.
-        Please contact HR for confirmation.
+        <a href="#business" class="btn btn-outline">
+          Explore Our Business
+        </a>
       </div>
 
     </div>
@@ -877,67 +1055,640 @@ a:focus-visible {
   </div>
 </section>
 
-<!-- FOOTER -->
+<!-- =========================
+     ABOUT US
+========================= -->
+
+<section class="about" id="about">
+
+  <div class="wrap about-grid">
+
+    <div class="about-visual">
+      <div>
+        <h3>Building Connections Through Excellence</h3>
+        <p>
+          Driven by quality, technology and teamwork.
+        </p>
+      </div>
+    </div>
+
+    <div class="about-text">
+
+      <div class="section-label">About Us</div>
+
+      <h2 class="section-title">
+        A commitment to quality and innovation.
+      </h2>
+
+      <p>
+        Sumitomo Electric Interconnect Products (M)
+        Sdn. Bhd. is part of the Sumitomo Electric Group,
+        a global organization with a long history of
+        technological development and manufacturing.
+      </p>
+
+      <p>
+        Our company focuses on providing dependable
+        interconnect products and manufacturing solutions,
+        supported by engineering expertise, operational
+        excellence and a strong commitment to quality.
+      </p>
+
+      <p>
+        Through collaboration and continuous improvement,
+        we strive to create value for our customers,
+        employees and business partners.
+      </p>
+
+      <div class="about-stats">
+
+        <div class="stat">
+          <strong>Quality</strong>
+          <span>Commitment to excellence</span>
+        </div>
+
+        <div class="stat">
+          <strong>Innovation</strong>
+          <span>Technology and improvement</span>
+        </div>
+
+        <div class="stat">
+          <strong>Teamwork</strong>
+          <span>People working together</span>
+        </div>
+
+        <div class="stat">
+          <strong>Reliability</strong>
+          <span>Delivering trusted solutions</span>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- =========================
+     OUR BUSINESS
+========================= -->
+
+<section class="business" id="business">
+
+  <div class="wrap">
+
+    <div class="business-heading">
+
+      <div class="section-label">What We Do</div>
+
+      <h2 class="section-title">
+        Our Business & Capabilities
+      </h2>
+
+      <p class="section-description">
+        Sample overview of the capabilities and values
+        that support our manufacturing operations.
+      </p>
+
+    </div>
+
+    <div class="business-grid">
+
+      <div class="business-card">
+        <div class="business-icon">⚙️</div>
+        <h3>Manufacturing Excellence</h3>
+        <p>
+          Emphasizing efficient manufacturing processes,
+          consistent quality and continuous operational
+          improvement.
+        </p>
+      </div>
+
+      <div class="business-card">
+        <div class="business-icon">🔌</div>
+        <h3>Interconnect Solutions</h3>
+        <p>
+          Supporting connectivity requirements through
+          interconnect products and related manufacturing
+          technologies.
+        </p>
+      </div>
+
+      <div class="business-card">
+        <div class="business-icon">🔬</div>
+        <h3>Quality Assurance</h3>
+        <p>
+          Maintaining quality standards through systematic
+          inspection, process monitoring and improvement.
+        </p>
+      </div>
+
+      <div class="business-card">
+        <div class="business-icon">🤖</div>
+        <h3>Technology & Automation</h3>
+        <p>
+          Exploring automation and digital technologies
+          to improve productivity and operational efficiency.
+        </p>
+      </div>
+
+      <div class="business-card">
+        <div class="business-icon">🌱</div>
+        <h3>Continuous Improvement</h3>
+        <p>
+          Encouraging innovation, efficiency and responsible
+          business practices throughout our operations.
+        </p>
+      </div>
+
+      <div class="business-card">
+        <div class="business-icon">🤝</div>
+        <h3>Customer Commitment</h3>
+        <p>
+          Building long-term partnerships through
+          dependable products, service and collaboration.
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- =========================
+     OUR VALUES
+========================= -->
+
+<section class="values">
+
+  <div class="wrap">
+
+    <div class="values-heading">
+
+      <div class="section-label">Our Philosophy</div>
+
+      <h2 class="section-title">
+        What Drives Us Forward
+      </h2>
+
+      <p class="section-description">
+        The principles that guide our people,
+        our operations and our future.
+      </p>
+
+    </div>
+
+    <div class="values-grid">
+
+      <div class="value">
+        <div class="value-icon">⭐</div>
+        <h3>Quality First</h3>
+        <p>Always striving for dependable quality and excellence.</p>
+      </div>
+
+      <div class="value">
+        <div class="value-icon">💡</div>
+        <h3>Innovation</h3>
+        <p>Embracing new ideas and better ways of working.</p>
+      </div>
+
+      <div class="value">
+        <div class="value-icon">👥</div>
+        <h3>People</h3>
+        <p>Growing together through respect and teamwork.</p>
+      </div>
+
+      <div class="value">
+        <div class="value-icon">🌏</div>
+        <h3>Responsibility</h3>
+        <p>Contributing towards a sustainable future.</p>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- =========================
+     CONTACT
+========================= -->
+
+<section class="contact" id="contact">
+
+  <div class="wrap">
+
+    <h2>How Can We Help You?</h2>
+
+    <p>
+      Whether you are looking for company information
+      or need assistance with HR-related questions,
+      we are here to help.
+    </p>
+
+    <a href="mailto:" class="btn">
+      Contact Our Team →
+    </a>
+
+  </div>
+
+</section>
+
+</main>
+
+<!-- =========================
+     FOOTER
+========================= -->
 
 <footer>
-  <div class="wrap">
-    © 2026 SEPM HR Assistant · Learning Demo
-    <br>
-    Sumitomo Electric Interconnect Products (M) Sdn. Bhd.
+
+  <div class="wrap footer-content">
+
+    <div>
+      <strong>Sumitomo Electric Interconnect Products (M) Sdn. Bhd.</strong>
+      <br>
+      Connecting People, Technology & Tomorrow.
+    </div>
+
+    <div>
+      © 2026 All Rights Reserved.
+    </div>
+
   </div>
+
 </footer>
 
-<!-- CHATBOT SCRIPT -->
+<!-- ==================================================
+     FLOATING CHAT LAUNCHER
+================================================== -->
+
+<button
+  class="chat-launcher"
+  id="chatLauncher"
+  type="button"
+  aria-label="Open HR Assistant"
+  aria-expanded="false"
+  aria-controls="chatWindow"
+>
+
+  <span class="launcher-badge"></span>
+
+  <svg id="launcherIcon"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true">
+
+    <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8
+    8.5 8.5 0 0 1-7.6 4.7
+    8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7
+    a8.4 8.4 0 0 1-.9-3.8
+    8.5 8.5 0 0 1 4.7-7.6
+    8.4 8.4 0 0 1 3.8-.9h.5
+    a8.5 8.5 0 0 1 8 8z"/>
+
+  </svg>
+
+</button>
+
+<!-- ==================================================
+     CHAT WINDOW
+================================================== -->
+
+<div
+  class="chat-window"
+  id="chatWindow"
+  role="region"
+  aria-label="SEPM HR Assistant"
+  aria-hidden="true"
+>
+
+  <!-- CHAT HEADER -->
+
+  <div class="chat-head">
+
+    <div class="chat-avatar">S</div>
+
+    <div class="chat-title">
+      <strong>SEPM HR Assistant</strong>
+      <small>Here to help you with HR questions</small>
+    </div>
+
+    <div class="chat-actions">
+
+      <button id="minimizeChat"
+        type="button"
+        aria-label="Minimize chat">
+        −
+      </button>
+
+      <button id="closeChat"
+        type="button"
+        aria-label="Close chat">
+        ×
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- MESSAGES -->
+
+  <div id="messages"
+    role="log"
+    aria-live="polite"
+    aria-label="Chat messages">
+
+    <div class="msg bot">
+      <div class="markdown-body">
+        <h3>Hello! 👋</h3>
+        <p>
+          Welcome to the SEPM HR Assistant.
+        </p>
+        <p>
+          I can help you find information about:
+        </p>
+        <ul>
+          <li>Working hours</li>
+          <li>Annual and medical leave</li>
+          <li>Employee benefits</li>
+          <li>HR-related enquiries</li>
+        </ul>
+        <p>
+          What would you like to know today?
+        </p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- SUGGESTED QUESTIONS -->
+
+  <div class="suggestions">
+
+    <div class="suggestion-label">
+      Suggested questions
+    </div>
+
+    <div class="chips">
+
+      <button class="chip" type="button">
+        What are the benefits?
+      </button>
+
+      <button class="chip" type="button">
+        Annual leave entitlement?
+      </button>
+
+      <button class="chip" type="button">
+        Working hours?
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- INPUT -->
+
+  <form class="chat-form" id="chatForm">
+
+    <input
+      type="text"
+      id="chatInput"
+      placeholder="Type your question..."
+      autocomplete="off"
+      aria-label="Enter your HR question"
+      required
+    >
+
+    <button id="sendButton"
+      type="submit"
+      aria-label="Send message">
+      ↑
+    </button>
+
+  </form>
+
+  <div class="chat-disclaimer">
+    AI-generated responses. Please verify important information with HR.
+  </div>
+
+</div>
+
+<!-- ==================================================
+     JAVASCRIPT
+================================================== -->
 
 <script>
+
+// ======================================
+// N8N CONFIGURATION
+// ======================================
 
 const WEBHOOK_URL =
 "https://tertiary-sumo1.app.n8n.cloud/webhook/b22495bc-e36b-4dda-b650-730ae3b3bd65";
 
 const sessionId = crypto.randomUUID();
 
+// ======================================
+// ELEMENTS
+// ======================================
+
+const launcher = document.getElementById("chatLauncher");
+const chatWindow = document.getElementById("chatWindow");
+const launcherIcon = document.getElementById("launcherIcon");
+
+const closeButton = document.getElementById("closeChat");
+const minimizeButton = document.getElementById("minimizeChat");
+
 const box = document.getElementById("messages");
-const form = document.getElementById("form");
-const input = document.getElementById("input");
-const send = document.getElementById("send");
+const form = document.getElementById("chatForm");
+const input = document.getElementById("chatInput");
+const sendButton = document.getElementById("sendButton");
 
 let isWaiting = false;
 
-// ADD MESSAGE
+// ======================================
+// MARKDOWN CONFIGURATION
+// ======================================
 
-function addMessage(text, cls) {
+if (window.marked) {
 
-  const d = document.createElement("div");
+  marked.setOptions({
+    gfm: true,
+    breaks: true
+  });
 
-  d.className = "msg " + cls;
-  d.textContent = text;
+}
 
-  box.appendChild(d);
+// ======================================
+// CHAT WINDOW TOGGLE
+// ======================================
+
+function openChat() {
+
+  chatWindow.classList.add("open");
+
+  chatWindow.setAttribute("aria-hidden", "false");
+
+  launcher.setAttribute("aria-expanded", "true");
+  launcher.setAttribute("aria-label", "Close HR Assistant");
+
+  launcherIcon.innerHTML =
+    '<path d="M18 6L6 18M6 6l12 12"/>';
+
+  setTimeout(() => input.focus(), 200);
+
+}
+
+function closeChat() {
+
+  chatWindow.classList.remove("open");
+
+  chatWindow.setAttribute("aria-hidden", "true");
+
+  launcher.setAttribute("aria-expanded", "false");
+  launcher.setAttribute("aria-label", "Open HR Assistant");
+
+  launcherIcon.innerHTML = `
+    <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8
+    8.5 8.5 0 0 1-7.6 4.7
+    8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7
+    a8.4 8.4 0 0 1-.9-3.8
+    8.5 8.5 0 0 1 4.7-7.6
+    8.4 8.4 0 0 1 3.8-.9h.5
+    a8.5 8.5 0 0 1 8 8z"/>
+  `;
+
+}
+
+launcher.addEventListener("click", () => {
+
+  if (chatWindow.classList.contains("open")) {
+    closeChat();
+  } else {
+    openChat();
+  }
+
+});
+
+closeButton.addEventListener("click", closeChat);
+minimizeButton.addEventListener("click", closeChat);
+
+// Close chat with Escape
+document.addEventListener("keydown", e => {
+
+  if (
+    e.key === "Escape" &&
+    chatWindow.classList.contains("open")
+  ) {
+    closeChat();
+    launcher.focus();
+  }
+
+});
+
+// ======================================
+// ADD USER MESSAGE
+// ======================================
+
+function addUserMessage(text) {
+
+  const div = document.createElement("div");
+
+  div.className = "msg user";
+
+  // Always use textContent for user input
+  div.textContent = text;
+
+  box.appendChild(div);
 
   box.scrollTop = box.scrollHeight;
 
-  return d;
 }
 
+// ======================================
+// ADD BOT MESSAGE WITH MARKDOWN
+// ======================================
+
+function addBotMessage(text) {
+
+  const div = document.createElement("div");
+
+  div.className = "msg bot";
+
+  const content = document.createElement("div");
+
+  content.className = "markdown-body";
+
+  // Convert Markdown into HTML, then sanitize it
+  if (window.marked && window.DOMPurify) {
+
+    const html = marked.parse(String(text));
+
+    content.innerHTML = DOMPurify.sanitize(html, {
+      USE_PROFILES: { html: true }
+    });
+
+    // Open links in new tabs safely
+    content.querySelectorAll("a").forEach(link => {
+
+      link.setAttribute("target", "_blank");
+      link.setAttribute("rel", "noopener noreferrer");
+
+    });
+
+  } else {
+
+    // Safe fallback: plain text
+    content.textContent = String(text);
+
+  }
+
+  div.appendChild(content);
+
+  box.appendChild(div);
+
+  box.scrollTop = box.scrollHeight;
+
+  return div;
+
+}
+
+// ======================================
 // TYPING INDICATOR
+// ======================================
 
 function addTyping() {
 
-  const d = document.createElement("div");
+  const div = document.createElement("div");
 
-  d.className = "msg bot typing";
-  d.setAttribute("aria-label", "Assistant is thinking");
+  div.className = "msg bot typing";
 
-  d.innerHTML = "<span></span><span></span><span></span>";
+  div.setAttribute("aria-label", "Assistant is thinking");
 
-  box.appendChild(d);
+  for (let i = 0; i < 3; i++) {
+
+    div.appendChild(document.createElement("span"));
+
+  }
+
+  box.appendChild(div);
 
   box.scrollTop = box.scrollHeight;
 
-  return d;
+  return div;
+
 }
 
-// SEND QUESTION
+// ======================================
+// SEND QUESTION TO N8N
+// ======================================
 
 async function ask(text) {
 
@@ -945,10 +1696,10 @@ async function ask(text) {
 
   isWaiting = true;
 
-  send.disabled = true;
+  sendButton.disabled = true;
   input.disabled = true;
 
-  addMessage(text, "user");
+  addUserMessage(text);
 
   const typing = addTyping();
 
@@ -974,7 +1725,9 @@ async function ask(text) {
     });
 
     if (!res.ok) {
+
       throw new Error("HTTP error: " + res.status);
+
     }
 
     const raw = await res.text();
@@ -982,32 +1735,69 @@ async function ask(text) {
     let data;
 
     try {
+
       data = JSON.parse(raw);
+
     } catch {
+
       data = { output: raw };
+
     }
 
+    // Support multiple n8n response formats
     const reply =
       typeof data === "string" ? data :
       data.output || data.text || data.message ||
       "Sorry, I could not generate a response.";
 
-    typing.className = "msg bot";
-    typing.textContent = reply;
+    // Render Markdown response
+    const responseText = String(reply);
+
+    const responseDiv = document.createElement("div");
+    responseDiv.className = "msg bot";
+
+    const markdownDiv = document.createElement("div");
+    markdownDiv.className = "markdown-body";
+
+    if (window.marked && window.DOMPurify) {
+
+      markdownDiv.innerHTML = DOMPurify.sanitize(
+        marked.parse(responseText),
+        { USE_PROFILES: { html: true } }
+      );
+
+      markdownDiv.querySelectorAll("a").forEach(link => {
+
+        link.setAttribute("target", "_blank");
+        link.setAttribute("rel", "noopener noreferrer");
+
+      });
+
+    } else {
+
+      markdownDiv.textContent = responseText;
+
+    }
+
+    responseDiv.appendChild(markdownDiv);
+
+    typing.replaceWith(responseDiv);
 
   } catch (error) {
 
     console.error("Chat error:", error);
 
-    typing.className = "msg bot";
-    typing.textContent =
-      "Sorry, something went wrong. Please try again.";
+    typing.remove();
+
+    addBotMessage(
+      "Sorry, something went wrong. Please try again."
+    );
 
   } finally {
 
     isWaiting = false;
 
-    send.disabled = false;
+    sendButton.disabled = false;
     input.disabled = false;
 
     input.focus();
@@ -1018,9 +1808,11 @@ async function ask(text) {
 
 }
 
+// ======================================
 // FORM SUBMISSION
+// ======================================
 
-form.addEventListener("submit", function(e) {
+form.addEventListener("submit", e => {
 
   e.preventDefault();
 
@@ -1034,28 +1826,19 @@ form.addEventListener("submit", function(e) {
 
 });
 
+// ======================================
 // SUGGESTED QUESTIONS
+// ======================================
 
 document.querySelectorAll(".chip").forEach(button => {
 
   button.addEventListener("click", () => {
 
-    ask(button.textContent.trim());
+    const question = button.textContent.trim();
 
-  });
-
-});
-
-// TOPIC CARDS
-
-document.querySelectorAll(".topic-card").forEach(card => {
-
-  card.addEventListener("click", () => {
-
-    const question = card.dataset.question;
-
-    document.getElementById("chat")
-      .scrollIntoView({ behavior: "smooth" });
+    if (!chatWindow.classList.contains("open")) {
+      openChat();
+    }
 
     ask(question);
 
